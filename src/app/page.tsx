@@ -1,11 +1,14 @@
 import {
   ArrowRight,
+  Award,
+  Hammer,
   Leaf,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   Truck,
 } from "lucide-react";
+import CatalogSection from "@/components/CatalogSection";
 
 export default function Home() {
   return (
@@ -28,14 +31,17 @@ export default function Home() {
           </a>
 
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#4A524D]">
-            <a href="#catalogo" className="hover:text-[#2D4F38] transition-colors">
+            <a
+              href="#catalogo"
+              className="hover:text-[#2D4F38] transition-colors"
+            >
               Catálogo
             </a>
-            <a href="#catalogo" className="hover:text-[#2D4F38] transition-colors">
-              Combos
-            </a>
-            <a href="#nosotros" className="hover:text-[#2D4F38] transition-colors">
-              Nuestra historia
+            <a
+              href="#nosotros"
+              className="hover:text-[#2D4F38] transition-colors"
+            >
+              Nuestro taller
             </a>
           </nav>
 
@@ -53,11 +59,10 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero principal */}
       <main className="flex-1">
+        {/* Hero principal */}
         <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-20 lg:pt-20 lg:pb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            {/* Columna izquierda: texto y botones */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFE9DF] text-[#8F4F2E] text-xs font-semibold uppercase tracking-widest">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -91,7 +96,6 @@ export default function Home() {
                 </a>
               </div>
 
-              {/* Diferenciales */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[#E6DFD5]">
                 <div className="flex items-center gap-2.5 text-sm text-[#4A524D]">
                   <ShieldCheck className="w-4 h-4 text-[#B86B43] shrink-0" />
@@ -108,7 +112,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Columna derecha: tarjeta editorial destacada */}
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl bg-gradient-to-br from-[#2D4F38] via-[#24402E] to-[#192D20] p-8 sm:p-10 text-[#FAF8F5] shadow-xl overflow-hidden">
                 <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#B86B43]/25 blur-2xl" />
@@ -155,32 +158,49 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Espacio listo para la Etapa 2 */}
-        <section
-          id="catalogo"
-          className="border-t border-[#E6DFD5] bg-[#F4EFE7]/60 py-16 px-5 sm:px-8"
-        >
-          <div className="max-w-6xl mx-auto text-center space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#B86B43]">
-              Próxima etapa
-            </p>
-            <h2 className="font-editorial text-3xl font-semibold text-[#1F2421]">
-              Catálogo de productos
-            </h2>
-            <p className="text-sm text-[#555E58]">
-              Acá vamos a sumar la grilla con filtros por categoría y botón para
-              agregar al carrito.
-            </p>
+        {/* Catálogo interactivo con filtros */}
+        <CatalogSection />
+
+        {/* Sección breve del taller */}
+        <section id="nosotros" className="py-16 sm:py-20 px-5 sm:px-8">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-white border border-[#E6DFD5] space-y-2.5">
+              <Hammer className="w-5 h-5 text-[#B86B43]" />
+              <h3 className="font-editorial text-lg font-semibold text-[#1F2421]">
+                Oficio artesanal
+              </h3>
+              <p className="text-sm text-[#555E58] leading-relaxed">
+                Cada calabaza se seca y selecciona por espesor antes de forrarse
+                a mano en cuero vacuno.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white border border-[#E6DFD5] space-y-2.5">
+              <Award className="w-5 h-5 text-[#2D4F38]" />
+              <h3 className="font-editorial text-lg font-semibold text-[#1F2421]">
+                Garantía de curado
+              </h3>
+              <p className="text-sm text-[#555E58] leading-relaxed">
+                Incluimos nuestra guía paso a paso para curar tu mate desde el
+                primer día y evitar rajaduras.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white border border-[#E6DFD5] space-y-2.5">
+              <Truck className="w-5 h-5 text-[#B86B43]" />
+              <h3 className="font-editorial text-lg font-semibold text-[#1F2421]">
+                Despacho en 24 hs
+              </h3>
+              <p className="text-sm text-[#555E58] leading-relaxed">
+                Empaque protegido y seguimiento online a cualquier punto de
+                Argentina.
+              </p>
+            </div>
           </div>
         </section>
       </main>
 
-      {/* Footer simple */}
-      <footer
-        id="nosotros"
-        className="border-t border-[#E6DFD5] py-8 px-5 sm:px-8 text-center text-xs text-[#6B736E]"
-      >
-        © 2026 Buen Mate · Demo boutique desarrollada con Next.js y Tailwind CSS
+      {/* Footer */}
+      <footer className="border-t border-[#E6DFD5] py-8 px-5 sm:px-8 text-center text-xs text-[#6B736E]">
+        © 2026 Buen Mate · Tienda boutique artesanal
       </footer>
     </div>
   );

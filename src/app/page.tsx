@@ -260,7 +260,7 @@ export default function Home() {
               </p>
               <div className="flex flex-col gap-2.5 text-sm">
                 <a
-                  href="https://wa.me/5493510000000"
+                  href="https://wa.me/5493513042115"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 text-[#F3ECDF] hover:text-[#B97A3E] transition-colors"

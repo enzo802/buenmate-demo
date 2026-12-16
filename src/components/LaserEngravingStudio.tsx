@@ -22,7 +22,7 @@ type EngravingZone = "virola" | "cuero";
 type EngravingFont = "editorial" | "sans" | "monograma";
 type EngravingMotif = "ninguno" | "estrella" | "sol" | "rombo";
 
-const WHATSAPP_NUMBER = "5493510000000";
+const WHATSAPP_NUMBER = "5493513042115";
 const ENGRAVING_PRICE = 6500;
 
 const MATE_MODELS: Record<

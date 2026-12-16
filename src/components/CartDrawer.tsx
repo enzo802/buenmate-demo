@@ -21,7 +21,7 @@ import {
 } from "@/data/products";
 
 const FREE_SHIPPING_THRESHOLD = 80000;
-const WHATSAPP_NUMBER = "5493510000000";
+const WHATSAPP_NUMBER = "5493513042115";
 
 type PaymentMethod = "transferencia" | "cuotas";
 type DeliveryMethod = "envio" | "altagracia" | "nuevacordoba";

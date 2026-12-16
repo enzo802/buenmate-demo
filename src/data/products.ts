@@ -1,17 +1,33 @@
 export type ProductCategory = "Mates" | "Accesorios" | "Yerba" | "Combos";
 
-export type ProductIcon = "mate" | "bombilla" | "termo" | "yerba" | "combo";
+export type ProductArtworkType =
+  | "imperial"
+  | "torpedo"
+  | "bombilla"
+  | "termo"
+  | "yerba"
+  | "combo";
+
+export type ProductMaterialTone =
+  | "bordo"
+  | "negro"
+  | "alpaca"
+  | "caramelo"
+  | "yerba";
 
 export interface Product {
   id: string;
+  laminaNumber: string;
   name: string;
   category: ProductCategory;
   price: number;
   description: string;
-  details: string;
+  materialLabel: string;
+  variants?: string[];
   badge?: string;
-  icon: ProductIcon;
-  tone: "green" | "terracotta" | "dark" | "sand";
+  artwork: ProductArtworkType;
+  tone: ProductMaterialTone;
+  layout?: "featured" | "standard" | "wide";
 }
 
 export const CATEGORIES: ("Todos" | ProductCategory)[] = [
@@ -24,77 +40,102 @@ export const CATEGORIES: ("Todos" | ProductCategory)[] = [
 
 export const PRODUCTS: Product[] = [
   {
-    id: "imperial-criollo",
-    name: "Imperial Criollo",
+    id: "imperial-uruguayo",
+    laminaNumber: "02",
+    name: "Imperial Uruguayo",
     category: "Mates",
-    price: 48500,
+    price: 69000,
     description:
-      "Calabaza gruesa seleccionada, forrado en cuero vacuno suela cosido a mano con virola de alpaca cincelada.",
-    details: "Calabaza · Cuero suela · Alpaca",
-    badge: "Más elegido",
-    icon: "mate",
-    tone: "green",
+      "Calabaza de pared gruesa forrada en cuero vacuno con virola de alpaca cincelada y base reforzada de cuatro patas. Apto para grabado láser personalizado en virola o cuero.",
+    materialLabel: "Calabaza · Cuero vacuno · Virola de alpaca",
+    variants: ["Cuero negro", "Bordó", "Cuero crudo"],
+    badge: "Protagonista",
+    artwork: "imperial",
+    tone: "bordo",
+    layout: "featured",
   },
   {
-    id: "torpedo-uruguayo",
-    name: "Torpedo Uruguayo",
+    id: "torpedo-cuero-negro",
+    laminaNumber: "03",
+    name: "Torpedo Cuero Negro",
     category: "Mates",
-    price: 39900,
+    price: 54000,
     description:
-      "Boca ancha ideal para armar montañita. Cuero negro liso de primera calidad y base reforzada de cuatro patas.",
-    details: "Calabaza · Cuero negro · Virola lisa",
-    icon: "mate",
-    tone: "dark",
+      "Boca ancha pensada para armar y sostener la montañita sin esfuerzo. Cuero negro liso de primera selección y virola de alpaca pulida.",
+    materialLabel: "Calabaza · Cuero negro · Virola lisa",
+    variants: ["Cuero negro", "Bordó"],
+    artwork: "torpedo",
+    tone: "negro",
+    layout: "standard",
   },
   {
     id: "bombilla-pico-loro",
+    laminaNumber: "04",
     name: "Bombilla Pico de Loro",
     category: "Accesorios",
-    price: 18500,
+    price: 22500,
     description:
-      "Alpaca maciza pulida a espejo con filtro tipo pala de excelente caudal. No se tapa ni transmite calor.",
-    details: "Alpaca maciza · 18 cm · Filtro pala",
-    badge: "Artesanal",
-    icon: "bombilla",
-    tone: "sand",
+      "Alpaca maciza pulida a espejo con filtro tipo pala para un caudal parejo. Diseño curvo cómodo y aro disipador de calor.",
+    materialLabel: "Alpaca maciza · 18 cm · Filtro pala",
+    badge: "Alpaca real",
+    artwork: "bombilla",
+    tone: "alpaca",
+    layout: "standard",
   },
   {
-    id: "termo-acero-1l",
+    id: "termo-media-manija",
+    laminaNumber: "05",
     name: "Termo Media Manija 1L",
     category: "Accesorios",
-    price: 64000,
+    price: 76000,
     description:
-      "Doble pared de acero inoxidable con pico cebador de precisión. Conserva la temperatura hasta 24 horas.",
-    details: "Acero 18/8 · 1 litro · Pico cebador",
-    icon: "termo",
-    tone: "terracotta",
+      "Doble pared de acero inoxidable con tapón cebador de chorro preciso para cuidar la montañita. Terminación mate texturada.",
+    materialLabel: "Acero inoxidable · 1 litro · Pico cebador",
+    variants: ["Negro mate", "Acero"],
+    artwork: "termo",
+    tone: "negro",
+    layout: "standard",
   },
   {
-    id: "yerba-organica-500",
-    name: "Yerba Orgánica Misionera",
+    id: "yerba-seleccionada-500",
+    laminaNumber: "06",
+    name: "Yerba Estacionada 500 g",
     category: "Yerba",
     price: 9800,
     description:
-      "Estacionamiento natural de 24 meses en barricas de madera. Molienda equilibrada, sin acidez y rendimiento parejo.",
-    details: "500 g · Estacionada 24m · Sin TACC",
-    badge: "Cosecha nueva",
-    icon: "yerba",
-    tone: "green",
+      "Estacionamiento natural de 24 meses. Molienda equilibrada de hoja, palo y polvo justo para rondas largas sin acidez.",
+    materialLabel: "500 g · Estacionada 24 meses · Molienda equilibrada",
+    badge: "Cosecha seleccionada",
+    artwork: "yerba",
+    tone: "yerba",
+    layout: "standard",
   },
   {
-    id: "combo-matero-completo",
+    id: "combo-ritual-completo",
+    laminaNumber: "07",
     name: "Combo Ritual Completo",
     category: "Combos",
-    price: 89000,
+    price: 139000,
     description:
-      "Listo para estrenar o regalar: Mate Imperial Criollo, bombilla pico de loro de alpaca y yerba orgánica de 500 g.",
-    details: "Imperial + Bombilla + Yerba 500 g",
-    badge: "Ahorro 15%",
-    icon: "combo",
-    tone: "terracotta",
+      "Todo listo para estrenar o regalar: Mate Imperial Uruguayo (color a elección), Bombilla Pico de Loro de alpaca, Termo Media Manija 1L y Yerba Estacionada de 500 g.",
+    materialLabel: "Imperial + Bombilla alpaca + Termo 1L + Yerba 500 g",
+    variants: ["Set Negro", "Set Bordó", "Set Crudo"],
+    badge: "Ahorro 15% en combo",
+    artwork: "combo",
+    tone: "caramelo",
+    layout: "wide",
   },
 ];
 
 export function formatPrice(amount: number): string {
-  return `$${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+  const rounded = Math.round(amount);
+  return `$${rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+}
+
+export function getInstallmentPrice(amount: number): number {
+  return Math.round(amount / 3);
+}
+
+export function getTransferPrice(amount: number): number {
+  return Math.round(amount * 0.9);
 }

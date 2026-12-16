@@ -1,15 +1,62 @@
 @import "tailwindcss";
 
+:root {
+  --bm-black: #0F0F0F;
+  --bm-cream: #F3ECDF;
+  --bm-caramel: #B97A3E;
+  --bm-bordo: #6E1F2B;
+  --bm-alpaca: #C8C4BA;
+  --bm-yerba: #5B7348;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-jakarta), system-ui, sans-serif;
-  background-color: #FAF8F5;
-  color: #1F2421;
+  background-color: var(--bm-cream);
+  color: #141414;
 }
 
 .font-editorial {
   font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Textura sutil tipo papel para secciones claras */
+.paper-grain {
+  background-image: radial-gradient(rgba(15, 15, 15, 0.065) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Textura sutil para bloques oscuros de marca */
+.dark-grain {
+  background-image: radial-gradient(rgba(200, 196, 186, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes steamFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scaleY(0.95);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scaleY(1.06);
+  }
+}
+
+.animate-steam-1 {
+  animation: steamFloat 3.4s ease-in-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamFloat 3.4s ease-in-out 1.1s infinite;
+}
+
+.animate-steam-3 {
+  animation: steamFloat 3.4s ease-in-out 2.2s infinite;
 }

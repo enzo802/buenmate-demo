@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { CartProvider } from "@/components/CartContext";
+import CartDrawer from "@/components/CartDrawer";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -15,9 +17,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Buen Mate | Mates Artesanales, Bombillas y Yerba",
+  title: "Buen Mate | Mates Artesanales, Grabado Láser y Accesorios",
   description:
-    "Tienda boutique de mates artesanales, bombillas de alpaca y yerba seleccionada. Envíos a todo el país.",
+    "Mates artesanales en cuero negro, bordó y crudo, bombillas de alpaca y grabado láser a medida. Locales en Alta Gracia y Nueva Córdoba.",
 };
 
 export default function RootLayout({
@@ -27,8 +29,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${playfair.variable} ${jakarta.variable}`}>
-      <body className="bg-[#FAF8F5] text-[#1F2421] antialiased selection:bg-[#2D4F38] selection:text-[#FAF8F5]">
-        {children}
+      <body className="bg-[#F3ECDF] text-[#141414] antialiased selection:bg-[#B97A3E] selection:text-[#0F0F0F]">
+        <CartProvider>
+          {children}
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

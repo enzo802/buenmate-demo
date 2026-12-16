@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Flame, Sparkles } from "lucide-react";
-import BuenMateLogo from "@/components/BuenMateLogo";
-import type { ProductCategory } from "@/data/products";
+import Link from "next/link";
+import { ArrowRight, Flame } from "lucide-react";
+import { getCategorySlug, type ProductCategory } from "@/data/products";
 
-type RitualStepId = "llenar" | "montanita" | "despertar" | "cebar";
+type RitualStepId = "curar" | "llenar" | "montanita" | "despertar" | "cebar";
 
 interface RitualStep {
   id: RitualStepId;
@@ -13,8 +13,7 @@ interface RitualStep {
   shortTitle: string;
   headline: string;
   body: string;
-  sideNoteTitle: string;
-  sideNote: string;
+  note: string;
   tempLabel: string;
   targetCategory: ProductCategory;
   ctaLabel: string;
@@ -22,280 +21,61 @@ interface RitualStep {
 
 const RITUAL_STEPS: RitualStep[] = [
   {
-    id: "llenar",
+    id: "curar",
     number: "01",
+    shortTitle: "Curar la calabaza",
+    headline: "Antes de estrenarlo, curá bien la calabaza.",
+    body: "Llená el mate con yerba usada (o yerba nueva humedecida con agua tibia, nunca hirviendo) hasta el borde y dejalo reposar 24 horas. Al día siguiente raspá suavemente las paredes internas con una cucharita para sacar las membranas sueltas y repetí el proceso una vez más.",
+    note: "Dejalo secar siempre boca arriba en un lugar ventilado y sin sol directo. Evitá mojar el cuero por fuera para que mantenga el color y la firmeza.",
+    tempLabel: "24 a 48 hs",
+    targetCategory: "Imperiales",
+    ctaLabel: "Ver mates de calabaza",
+  },
+  {
+    id: "llenar",
+    number: "02",
     shortTitle: "Tres cuartos",
-    headline: "Tres cuartos de yerba. Ni un milímetro más.",
-    body: "Si lo llenás hasta el borde se ahoga y se lava en dos rondas. Si le ponés de menos queda aguado antes de arrancar la charla. El punto justo se mide a ojo y se respeta por instinto.",
-    sideNoteTitle: "Truco del cebador",
-    sideNote:
-      "Tapá la boca con la palma, dalo vuelta y sacudilo suave tres veces: el polvillo queda arriba y no te tapa la bombilla.",
+    headline: "Cargá el mate hasta tres cuartos de su capacidad.",
+    body: "Si lo llenás hasta el borde se tapa rápido y se lava enseguida; si le ponés muy poca yerba queda flojo desde el arranque. Llenarlo hasta tres cuartos deja el espacio justo para que la yerba se hinche al hidratarse.",
+    note: "Tapá la boca con la palma, dalo vuelta y sacudilo suave dos o tres veces para que el polvillo quede arriba y no tape el filtro de la bombilla.",
     tempLabel: "Yerba seca",
-    targetCategory: "Yerba",
-    ctaLabel: "Ver yerbas para este paso",
+    targetCategory: "Yerbas",
+    ctaLabel: "Ver yerbas disponibles",
   },
   {
     id: "montanita",
-    number: "02",
+    number: "03",
     shortTitle: "La montañita",
-    headline: "La montañita no es pose: es ingeniería criolla.",
-    body: "Inclinar el mate a 45° deja una ladera seca de reserva. Así la yerba va entregando el sabor de a poco y te aguanta toda la tarde sin perder cuerpo en el tercer mate.",
-    sideNoteTitle: "Regla de oro",
-    sideNote:
-      "La pared seca no se toca ni se inunda. Es tu seguro de vida para que el termo entero rinda parejo.",
+    headline: "Incliná el mate a 45° para armar la montañita.",
+    body: "Al recostar la yerba sobre uno de los lados queda una parte seca de reserva y un hueco libre para el agua. Así la yerba va entregando el sabor de a poco y el mate rinde todo el termo sin lavarse a mitad de camino.",
+    note: "Cebá siempre sobre el lado húmedo y evitá inundar la parte seca: esa reserva es la que te mantiene el sabor parejo.",
     tempLabel: "Inclinación 45°",
-    targetCategory: "Mates",
-    ctaLabel: "Ver mates ideales para montañita",
+    targetCategory: "Torpedos",
+    ctaLabel: "Ver mates torpedos",
   },
   {
     id: "despertar",
-    number: "03",
-    shortTitle: "El despertar",
-    headline: "Primero se despierta la hoja, después se ceba.",
-    body: "Un chorrito de agua tibia en el huequito hincha la yerba sin quemarla. Esperá medio minuto y recién ahí apoyá la bombilla firme contra la pared. Desde ese instante, no se mueve más.",
-    sideNoteTitle: "Paciencia real",
-    sideNote:
-      "Esos treinta segundos son la diferencia exacta entre un mate amargo con perfume y uno ardido desde el arranque.",
+    number: "04",
+    shortTitle: "Agua tibia",
+    headline: "Humedecé primero con agua tibia y colocá la bombilla.",
+    body: "Echá un chorrito de agua tibia en el hueco para hinchar la yerba sin quemarla. Esperá unos segundos, tapá la boquilla de la bombilla con el pulgar y apoyala firme en la base. Una vez acomodada, dejala quieta.",
+    note: "Acomodar la bombilla con la yerba ya hidratada evita que se mueva o se tape durante la ronda.",
     tempLabel: "45 °C · Tibia",
-    targetCategory: "Accesorios",
-    ctaLabel: "Ver bombillas de alpaca",
+    targetCategory: "Bombillas",
+    ctaLabel: "Ver bombillas",
   },
   {
     id: "cebar",
-    number: "04",
-    shortTitle: "78 °C y a rodar",
-    headline: "78 °C exactos. Y el primero es siempre tuyo.",
-    body: "El agua hervida quema la hoja y apura la conversación. Cebá despacio, siempre pegado a la bombilla, sin mojar la cumbre. El primer mate lo tomás vos: es derecho adquirido de quien ceba.",
-    sideNoteTitle: "Código de ronda",
-    sideNote:
-      "Se pasa en sentido horario y sin apuro. Decir «gracias» solo vale cuando ya no querés volver a entrar.",
+    number: "05",
+    shortTitle: "78 °C y cebar",
+    headline: "Agua a 78 °C, chorro suave y siempre junto a la bombilla.",
+    body: "El agua hervida quema la yerba y la deja amarga de golpe. Cebá despacio, pegado a la caña de la bombilla y sin cubrir la parte seca de arriba, para que cada mate salga con temperatura pareja y buena espuma.",
+    note: "Cuando termines de tomar, vaciá la yerba y enjuagá el interior solo con agua, sin detergente ni esponjas abrasivas.",
     tempLabel: "78 °C · Punto justo",
-    targetCategory: "Accesorios",
-    ctaLabel: "Ver termos y bombillas para 78 °C",
+    targetCategory: "Termos",
+    ctaLabel: "Ver termos con pico cebador",
   },
 ];
-
-export function HeroMateArtwork() {
-  return (
-    <div className="relative mx-auto w-full max-w-[440px] select-none">
-      {/* Sello real de la marca en vector nítido */}
-      <div className="hidden sm:flex absolute -top-5 -right-5 z-20 w-28 h-28 items-center justify-center rounded-full bg-[#0F0F0F] p-1.5 border border-[#B97A3E]/60 shadow-2xl">
-        <BuenMateLogo className="w-full h-full" showCircleBg={false} />
-      </div>
-
-      {/* Marco editorial negro con ilustración en línea clara */}
-      <div className="relative rounded-t-[220px] rounded-b-3xl bg-[#151515] p-4 sm:p-5 shadow-2xl border border-[#C8C4BA]/20">
-        <div className="rounded-t-[204px] rounded-b-2xl border border-[#B97A3E]/35 bg-gradient-to-b from-[#171717] via-[#111111] to-[#0B0B0B] px-4 pt-6 pb-5 overflow-hidden">
-          <svg
-            viewBox="0 0 420 440"
-            className="w-full h-auto"
-            role="img"
-            aria-label="Ilustración artesanal de un Mate Imperial en línea clara sobre fondo negro"
-          >
-            <path
-              d="M 38 416 L 38 190 A 172 172 0 0 1 382 190 L 382 416 Z"
-              fill="none"
-              stroke="#C8C4BA"
-              strokeOpacity="0.2"
-              strokeWidth="1"
-            />
-            <circle
-              cx="210"
-              cy="258"
-              r="114"
-              fill="#B97A3E"
-              fillOpacity="0.08"
-            />
-
-            <g
-              stroke="#C8C4BA"
-              strokeOpacity="0.45"
-              strokeWidth="1.2"
-              fill="none"
-              strokeLinecap="round"
-            >
-              <path d="M 145 330 Q 95 270 84 182" />
-              <path d="M 105 268 C 72 260, 66 236, 94 234 C 102 245, 106 256, 105 268 Z" />
-              <path d="M 92 224 C 60 212, 58 188, 86 190 C 92 202, 94 213, 92 224 Z" />
-              <path d="M 118 298 C 86 298, 76 278, 102 272 C 110 280, 116 288, 118 298 Z" />
-              <path d="M 84 182 C 74 162, 88 144, 100 162 C 98 172, 90 178, 84 182 Z" />
-
-              <path d="M 275 332 Q 328 278 336 198" />
-              <path d="M 316 276 C 348 268, 354 244, 326 242 C 318 254, 315 264, 316 276 Z" />
-              <path d="M 328 232 C 358 220, 358 196, 330 200 C 326 212, 325 222, 328 232 Z" />
-              <path d="M 300 306 C 330 308, 340 288, 314 282 C 306 290, 302 298, 300 306 Z" />
-            </g>
-
-            <g fill="none" stroke="#F3ECDF" strokeLinecap="round">
-              <path
-                className="animate-steam-1"
-                d="M 184 164 C 174 142, 196 124, 184 98"
-                strokeWidth="1.6"
-                strokeOpacity="0.6"
-              />
-              <path
-                className="animate-steam-2"
-                d="M 208 158 C 220 134, 196 114, 210 84"
-                strokeWidth="1.8"
-                strokeOpacity="0.8"
-              />
-              <path
-                className="animate-steam-3"
-                d="M 232 166 C 242 146, 224 128, 236 106"
-                strokeWidth="1.4"
-                strokeOpacity="0.5"
-              />
-            </g>
-
-            <g strokeLinecap="round" strokeLinejoin="round">
-              <path
-                d="M 225 188 L 288 106 Q 297 94 314 91"
-                fill="none"
-                stroke="#EAE6DD"
-                strokeWidth="7.5"
-              />
-              <path
-                d="M 225 188 L 288 106 Q 297 94 314 91"
-                fill="none"
-                stroke="#0F0F0F"
-                strokeWidth="1.2"
-                strokeOpacity="0.35"
-              />
-              <ellipse
-                cx="266"
-                cy="135"
-                rx="7"
-                ry="3.5"
-                transform="rotate(-52 266 135)"
-                fill="#B97A3E"
-                stroke="#0F0F0F"
-                strokeWidth="1"
-              />
-            </g>
-
-            <g
-              fill="#1D1917"
-              stroke="#F3ECDF"
-              strokeOpacity="0.65"
-              strokeWidth="1.3"
-            >
-              <path d="M 164 342 L 156 364 Q 166 369 175 362 L 180 347 Z" />
-              <path d="M 256 342 L 264 364 Q 254 369 245 362 L 240 347 Z" />
-              <path d="M 192 350 L 189 370 Q 198 374 206 368 L 207 352 Z" />
-              <path d="M 228 350 L 231 370 Q 222 374 214 368 L 213 352 Z" />
-            </g>
-
-            <path
-              d="M 155 212 C 130 250, 128 318, 166 350 C 188 364, 232 364, 254 350 C 292 318, 290 250, 265 212 Z"
-              fill="#1E1815"
-              stroke="#F3ECDF"
-              strokeOpacity="0.82"
-              strokeWidth="1.7"
-            />
-            <path
-              d="M 160 220 C 142 256, 142 312, 174 346 C 184 352, 196 356, 208 357 C 184 328, 176 270, 188 220 Z"
-              fill="#6E1F2B"
-              fillOpacity="0.32"
-            />
-            <path
-              d="M 177 224 C 162 262, 162 314, 184 352"
-              fill="none"
-              stroke="#B97A3E"
-              strokeOpacity="0.8"
-              strokeWidth="1.3"
-              strokeDasharray="3 4"
-            />
-            <path
-              d="M 243 224 C 258 262, 258 314, 236 352"
-              fill="none"
-              stroke="#B97A3E"
-              strokeOpacity="0.55"
-              strokeWidth="1.3"
-              strokeDasharray="3 4"
-            />
-
-            <path
-              d="M 146 190 C 146 204, 274 204, 274 190 L 267 215 C 267 228, 153 228, 153 215 Z"
-              fill="#D9D5CC"
-              stroke="#0F0F0F"
-              strokeWidth="1.3"
-            />
-            <path
-              d="M 155 207 L 165 214 L 175 207 L 185 214 L 195 207 L 205 214 L 215 207 L 225 214 L 235 207 L 245 214 L 255 207 L 265 214"
-              fill="none"
-              stroke="#5A5650"
-              strokeWidth="1.1"
-            />
-
-            <ellipse
-              cx="210"
-              cy="190"
-              rx="64"
-              ry="15"
-              fill="#192118"
-              stroke="#EAE6DD"
-              strokeWidth="2"
-            />
-            <path
-              d="M 154 190 Q 176 168 212 184 Q 204 199 162 197 Z"
-              fill="#5B7348"
-            />
-            <circle cx="176" cy="184" r="1.4" fill="#D5DEC9" />
-            <circle cx="188" cy="180" r="1.2" fill="#D5DEC9" />
-            <circle cx="198" cy="187" r="1.3" fill="#D5DEC9" />
-
-            <g stroke="#B97A3E" strokeWidth="1" strokeOpacity="0.85">
-              <line x1="142" y1="205" x2="70" y2="205" />
-              <circle cx="142" cy="205" r="2.5" fill="#B97A3E" />
-              <line x1="286" y1="294" x2="354" y2="294" />
-              <circle cx="286" cy="294" r="2.5" fill="#B97A3E" />
-            </g>
-            <text
-              x="68"
-              y="198"
-              fill="#B97A3E"
-              fontSize="9.5"
-              letterSpacing="1.8"
-              fontWeight="600"
-              textAnchor="start"
-            >
-              ALPACA
-            </text>
-            <text
-              x="354"
-              y="287"
-              fill="#B97A3E"
-              fontSize="9.5"
-              letterSpacing="1.8"
-              fontWeight="600"
-              textAnchor="end"
-            >
-              CUERO
-            </text>
-
-            <text
-              x="210"
-              y="402"
-              fill="#B97A3E"
-              fontSize="10"
-              letterSpacing="3"
-              textAnchor="middle"
-            >
-              IMPERIAL URUGUAYO · LÁMINA Nº 01
-            </text>
-          </svg>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between px-2 text-xs text-[#C8C4BA]">
-          <span>Cuero negro, bordó o crudo · Grabado láser</span>
-          <span className="font-editorial text-sm text-[#F3ECDF]">
-            3 cuotas s/i
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function RitualStepIllustration({ stepId }: { stepId: RitualStepId }) {
   return (
@@ -317,6 +97,91 @@ function RitualStepIllustration({ stepId }: { stepId: RitualStepId }) {
           strokeOpacity="0.16"
           strokeDasharray="4 4"
         />
+
+        {stepId === "curar" && (
+          <g>
+            {/* Reloj / indicador 24-48 h */}
+            <g transform="translate(274, 72)">
+              <circle
+                cx="0"
+                cy="0"
+                r="26"
+                fill="#0F0F0F"
+                stroke="#B97A3E"
+                strokeWidth="1.6"
+              />
+              <text
+                x="0"
+                y="4"
+                textAnchor="middle"
+                fill="#F3ECDF"
+                fontSize="11.5"
+                fontWeight="700"
+                fontFamily="Georgia, serif"
+              >
+                24-48h
+              </text>
+            </g>
+
+            {/* Cucharita para raspar suavemente */}
+            <path
+              d="M 118 76 L 166 124"
+              stroke="#0F0F0F"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <ellipse
+              cx="112"
+              cy="70"
+              rx="12"
+              ry="7"
+              transform="rotate(45 112 70)"
+              fill="#D9D5CC"
+              stroke="#0F0F0F"
+              strokeWidth="1.8"
+            />
+
+            {/* Mate de calabaza lleno con yerba húmeda */}
+            <path
+              d="M 132 124 C 110 160, 112 222, 146 246 C 164 258, 196 258, 214 246 C 248 222, 250 160, 228 124 Z"
+              fill="#FAF6EE"
+              stroke="#0F0F0F"
+              strokeWidth="2.4"
+            />
+            {/* Yerba húmeda hasta arriba sellando la calabaza */}
+            <path
+              d="M 129 130 L 231 130 C 244 172, 238 222, 212 244 C 194 255, 166 255, 148 244 C 122 222, 116 172, 129 130 Z"
+              fill="#496039"
+              fillOpacity="0.82"
+            />
+            {/* Gotitas de agua tibia */}
+            <circle cx="152" cy="176" r="3" fill="#B97A3E" fillOpacity="0.8" />
+            <circle cx="192" cy="196" r="2.8" fill="#B97A3E" fillOpacity="0.8" />
+            <circle cx="174" cy="216" r="3.2" fill="#B97A3E" fillOpacity="0.7" />
+
+            <ellipse
+              cx="180"
+              cy="124"
+              rx="48"
+              ry="11"
+              fill="#5B7348"
+              stroke="#0F0F0F"
+              strokeWidth="2.2"
+            />
+
+            <text
+              x="180"
+              y="282"
+              textAnchor="middle"
+              fill="#6E1F2B"
+              fontSize="10"
+              fontWeight="700"
+              letterSpacing="1.6"
+            >
+              YERBA HÚMEDA + AGUA TIBIA
+            </text>
+          </g>
+        )}
 
         {stepId === "llenar" && (
           <g>
@@ -607,47 +472,41 @@ function RitualStepIllustration({ stepId }: { stepId: RitualStepId }) {
   );
 }
 
-interface RitualExperienceProps {
-  onSelectCatalogCategory?: (category: ProductCategory) => void;
-}
-
-export default function RitualExperience({
-  onSelectCatalogCategory,
-}: RitualExperienceProps) {
+export default function RitualExperience() {
   const [activeIndex, setActiveIndex] = useState(0);
   const currentStep = RITUAL_STEPS[activeIndex];
+  const categoryHref = `/productos/${getCategorySlug(
+    currentStep.targetCategory
+  )}`;
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % RITUAL_STEPS.length);
   };
 
-  const handleGoToRecommended = () => {
-    onSelectCatalogCategory?.(currentStep.targetCategory);
-    document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section
       id="ritual"
-      className="bg-[#F3ECDF] py-20 sm:py-28 px-5 sm:px-8 border-t border-[#DFD5C3]"
+      className="bg-[#F3ECDF] py-12 sm:py-20 px-5 sm:px-8"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#B97A3E]">
-            <Sparkles className="w-3.5 h-3.5" />
-            El ritual en cuatro tiempos
-          </div>
-          <h2 className="font-editorial text-3xl sm:text-5xl font-semibold leading-[1.08] text-[#0F0F0F]">
-            Cebar bien no es un secreto.{" "}
-            <span className="text-[#6E1F2B]">Es respetar el ritmo.</span>
-          </h2>
+        {/* Encabezado */}
+        <div className="max-w-2xl space-y-3 mb-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B97A3E]">
+            Guía práctica de curado y cebada
+          </p>
+          <h1 className="font-editorial text-3xl sm:text-5xl font-semibold leading-[1.08] text-[#0F0F0F]">
+            Cómo curar y cebar tu mate{" "}
+            <span className="text-[#6E1F2B]">paso a paso.</span>
+          </h1>
           <p className="text-base text-[#4A4640] leading-relaxed">
-            Tocá cada momento de la cebada para recorrer el paso a paso que
-            recomendamos con cada mate que sale de nuestros locales.
+            Desde el primer curado de la calabaza hasta la temperatura del agua:
+            el paso a paso que recomendamos en nuestros locales para que tu mate
+            dure años.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+        {/* Selector de 5 pasos */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
           {RITUAL_STEPS.map((step, index) => {
             const isActive = index === activeIndex;
             return (
@@ -661,7 +520,7 @@ export default function RitualExperience({
                     : "bg-[#FAF6EE] text-[#2A2825] border-[#DDD3C2] hover:border-[#B97A3E]"
                 }`}
               >
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span
                     className={`font-editorial text-lg font-semibold ${
                       isActive ? "text-[#B97A3E]" : "text-[#6E1F2B]"
@@ -670,21 +529,20 @@ export default function RitualExperience({
                     {step.number}
                   </span>
                   <span
-                    className={`text-[11px] uppercase tracking-wider ${
+                    className={`text-[10px] uppercase tracking-wider truncate ${
                       isActive ? "text-[#C8C4BA]" : "text-[#6E6960]"
                     }`}
                   >
                     {step.tempLabel}
                   </span>
                 </div>
-                <p className="font-semibold text-sm sm:text-base">
-                  {step.shortTitle}
-                </p>
+                <p className="font-semibold text-sm">{step.shortTitle}</p>
               </button>
             );
           })}
         </div>
 
+        {/* Detalle del paso activo */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6">
             <RitualStepIllustration stepId={currentStep.id} />
@@ -693,25 +551,22 @@ export default function RitualExperience({
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8DEC9] text-[#0F0F0F] text-xs font-semibold tracking-wide">
               <Flame className="w-3.5 h-3.5 text-[#B97A3E]" />
-              Paso {currentStep.number} de 04 · {currentStep.tempLabel}
+              Paso {currentStep.number} de 05 · {currentStep.tempLabel}
             </div>
 
-            <h3 className="font-editorial text-2xl sm:text-4xl font-semibold leading-tight text-[#0F0F0F]">
+            <h2 className="font-editorial text-2xl sm:text-4xl font-semibold leading-tight text-[#0F0F0F]">
               {currentStep.headline}
-            </h3>
+            </h2>
 
             <p className="text-base sm:text-lg text-[#45413B] leading-relaxed">
               {currentStep.body}
             </p>
 
-            <blockquote className="p-5 rounded-2xl bg-[#EAE0CE] border-l-4 border-[#6E1F2B] space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#6E1F2B]">
-                {currentStep.sideNoteTitle}
-              </p>
+            <div className="p-5 rounded-2xl bg-[#EAE0CE] border-l-4 border-[#6E1F2B]">
               <p className="text-sm sm:text-base text-[#1E1C1A] leading-relaxed">
-                {currentStep.sideNote}
+                {currentStep.note}
               </p>
-            </blockquote>
+            </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
@@ -725,13 +580,12 @@ export default function RitualExperience({
                 <ArrowRight className="w-4 h-4 text-[#B97A3E]" />
               </button>
 
-              <button
-                type="button"
-                onClick={handleGoToRecommended}
-                className="text-sm font-semibold text-[#6E1F2B] hover:text-[#4E141D] underline underline-offset-4 transition-colors cursor-pointer"
+              <Link
+                href={categoryHref}
+                className="text-sm font-semibold text-[#6E1F2B] hover:text-[#4E141D] underline underline-offset-4 transition-colors"
               >
                 {currentStep.ctaLabel} →
-              </button>
+              </Link>
             </div>
           </div>
         </div>

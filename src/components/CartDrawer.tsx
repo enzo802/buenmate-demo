@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { STORE } from "@/data/store";
 import {
   ArrowRight,
   MapPin,
@@ -20,8 +21,8 @@ import {
   type ProductMaterialTone,
 } from "@/data/products";
 
-const FREE_SHIPPING_THRESHOLD = 80000;
-const WHATSAPP_NUMBER = "5493513042115";
+const FREE_SHIPPING_THRESHOLD = STORE.freeShippingFrom;
+const WHATSAPP_NUMBER = STORE.whatsapp;
 
 type PaymentMethod = "transferencia" | "cuotas";
 type DeliveryMethod = "envio" | "altagracia" | "nuevacordoba";

@@ -57,11 +57,13 @@ export default function ProductArtwork({
     >
       <svg
         viewBox="0 0 320 270"
-        className={`w-full ${compact ? "max-w-[260px]" : "max-w-[300px]"} h-auto transition-transform duration-500 group-hover:scale-[1.03]`}
+        className={`w-full ${
+          compact ? "max-w-[260px]" : "max-w-[300px]"
+        } h-auto transition-transform duration-500 group-hover:scale-[1.03]`}
         role="img"
         aria-label={`Lámina ilustrada Nº ${laminaNumber}`}
       >
-        {/* Marco en arco estilo lámina del Hero */}
+        {/* Marco en arco */}
         <path
           d="M 24 252 L 24 128 A 136 136 0 0 1 296 128 L 296 252 Z"
           fill="none"
@@ -77,10 +79,9 @@ export default function ProductArtwork({
           fillOpacity="0.18"
         />
 
-        {/* LÁMINA IMPERIAL URUGUAYO */}
+        {/* LÁMINA IMPERIAL */}
         {artwork === "imperial" && (
           <g>
-            {/* Ramitas finas laterales */}
             <g
               stroke={palette.line}
               strokeOpacity="0.35"
@@ -93,7 +94,6 @@ export default function ProductArtwork({
               <path d="M 240 156 C 262 150, 264 134, 246 134 C 240 142, 238 148, 240 156 Z" />
             </g>
 
-            {/* Bombilla */}
             <path
               d="M 174 92 L 216 42 Q 223 34 236 33"
               fill="none"
@@ -110,15 +110,18 @@ export default function ProductArtwork({
               fill={palette.accent}
             />
 
-            {/* Patas de cuero */}
-            <g fill="#260A10" stroke={palette.line} strokeOpacity="0.6" strokeWidth="1.2">
+            <g
+              fill="#260A10"
+              stroke={palette.line}
+              strokeOpacity="0.6"
+              strokeWidth="1.2"
+            >
               <path d="M 126 198 L 120 214 Q 128 218 135 212 L 139 202 Z" />
               <path d="M 194 198 L 200 214 Q 192 218 185 212 L 181 202 Z" />
               <path d="M 148 204 L 146 218 Q 154 221 159 216 L 160 205 Z" />
               <path d="M 172 204 L 174 218 Q 166 221 161 216 L 160 205 Z" />
             </g>
 
-            {/* Cuerpo de cuero bordó */}
             <path
               d="M 118 106 C 98 134, 100 182, 128 204 C 144 214, 176 214, 192 204 C 220 182, 222 134, 202 106 Z"
               fill="#6E1F2B"
@@ -126,7 +129,6 @@ export default function ProductArtwork({
               strokeOpacity="0.85"
               strokeWidth="1.6"
             />
-            {/* Costuras */}
             <path
               d="M 136 116 C 125 144, 125 178, 142 205"
               fill="none"
@@ -143,7 +145,6 @@ export default function ProductArtwork({
               strokeDasharray="3 3.5"
             />
 
-            {/* Virola de alpaca cincelada */}
             <path
               d="M 111 90 C 111 101, 209 101, 209 90 L 203 108 C 203 118, 117 118, 117 108 Z"
               fill="#DCD8CF"
@@ -157,7 +158,6 @@ export default function ProductArtwork({
               strokeWidth="1"
             />
 
-            {/* Boca con yerba */}
             <ellipse
               cx="160"
               cy="90"
@@ -172,7 +172,6 @@ export default function ProductArtwork({
               fill="#5B7348"
             />
 
-            {/* Anotaciones técnicas */}
             <g stroke={palette.accent} strokeWidth="0.9">
               <line x1="108" y1="100" x2="54" y2="100" />
               <circle cx="108" cy="100" r="2" fill={palette.accent} />
@@ -198,23 +197,109 @@ export default function ProductArtwork({
               fontWeight="600"
               textAnchor="end"
             >
-              BORDÓ
+              CUERO
             </text>
           </g>
         )}
 
-        {/* LÁMINA TORPEDO CUERO NEGRO */}
-        {artwork === "torpedo" && (
+        {/* LÁMINA CAMIONERO */}
+        {artwork === "camionero" && (
           <g>
-            {/* Base redondeada y cuerpo torpedo boca ancha */}
+            {/* Base reforzada de 4 apoyos bajos */}
             <path
-              d="M 106 102 C 94 142, 106 196, 140 210 C 152 215, 168 215, 180 210 C 214 196, 226 142, 214 102 Z"
-              fill="#191919"
+              d="M 122 204 L 198 204 Q 202 214 190 216 L 130 216 Q 118 214 122 204 Z"
+              fill="#111111"
+              stroke={palette.line}
+              strokeOpacity="0.6"
+              strokeWidth="1.2"
+            />
+
+            {/* Cuerpo camionero: más recto arriba y panza firme */}
+            <path
+              d="M 102 96 C 98 134, 102 184, 126 206 L 194 206 C 218 184, 222 134, 218 96 Z"
+              fill={tone === "caramelo" ? "#8E5827" : "#1C1A19"}
               stroke={palette.line}
               strokeOpacity="0.88"
               strokeWidth="1.7"
             />
-            {/* Costura central y borde inferior */}
+            {/* Costuras laterales clásicas del camionero */}
+            <path
+              d="M 126 106 L 136 204"
+              fill="none"
+              stroke={palette.accent}
+              strokeOpacity="0.7"
+              strokeWidth="1.2"
+              strokeDasharray="3 4"
+            />
+            <path
+              d="M 194 106 L 184 204"
+              fill="none"
+              stroke={palette.accent}
+              strokeOpacity="0.7"
+              strokeWidth="1.2"
+              strokeDasharray="3 4"
+            />
+
+            {/* Virola ancha camionera */}
+            <path
+              d="M 98 82 C 98 95, 222 95, 222 82 L 218 104 C 218 115, 102 115, 102 104 Z"
+              fill="#DEDAD1"
+              stroke="#0D0D0D"
+              strokeWidth="1.3"
+            />
+            {/* Guarda cincelada sutil */}
+            <path
+              d="M 108 98 Q 118 104 128 98 T 148 98 T 168 98 T 188 98 T 212 98"
+              fill="none"
+              stroke="#6A655D"
+              strokeWidth="1"
+            />
+
+            {/* Boca bien amplia */}
+            <ellipse
+              cx="160"
+              cy="82"
+              rx="62"
+              ry="13"
+              fill="#192118"
+              stroke="#F3ECDF"
+              strokeWidth="1.7"
+            />
+            <path
+              d="M 106 82 Q 134 64 166 78 Q 158 90 114 88 Z"
+              fill="#5B7348"
+            />
+
+            {/* Cota de boca amplia */}
+            <g stroke={palette.accent} strokeWidth="0.9">
+              <line x1="98" y1="54" x2="222" y2="54" />
+              <line x1="98" y1="49" x2="98" y2="59" />
+              <line x1="222" y1="49" x2="222" y2="59" />
+            </g>
+            <text
+              x="160"
+              y="46"
+              fill={palette.accent}
+              fontSize="8"
+              letterSpacing="1.6"
+              fontWeight="600"
+              textAnchor="middle"
+            >
+              BOCA CAMIONERA
+            </text>
+          </g>
+        )}
+
+        {/* LÁMINA TORPEDO */}
+        {artwork === "torpedo" && (
+          <g>
+            <path
+              d="M 106 102 C 94 142, 106 196, 140 210 C 152 215, 168 215, 180 210 C 214 196, 226 142, 214 102 Z"
+              fill={tone === "bordo" ? "#6E1F2B" : "#191919"}
+              stroke={palette.line}
+              strokeOpacity="0.88"
+              strokeWidth="1.7"
+            />
             <path
               d="M 160 112 L 160 212"
               fill="none"
@@ -230,14 +315,12 @@ export default function ProductArtwork({
               strokeOpacity="0.35"
               strokeWidth="1.2"
             />
-            {/* Virola lisa de alpaca */}
             <path
               d="M 103 92 C 103 103, 217 103, 217 92 L 214 106 C 214 115, 106 115, 106 106 Z"
               fill="#D8D4CB"
               stroke="#0A0A0A"
               strokeWidth="1.2"
             />
-            {/* Boca ancha + montañita */}
             <ellipse
               cx="160"
               cy="92"
@@ -252,7 +335,6 @@ export default function ProductArtwork({
               fill="#5B7348"
             />
 
-            {/* Cota de boca ancha */}
             <g stroke={palette.accent} strokeWidth="0.9">
               <line x1="103" y1="64" x2="217" y2="64" />
               <line x1="103" y1="59" x2="103" y2="69" />
@@ -267,22 +349,20 @@ export default function ProductArtwork({
               fontWeight="600"
               textAnchor="middle"
             >
-              BOCA ANCHA
+              SILUETA TORPEDO
             </text>
           </g>
         )}
 
-        {/* LÁMINA BOMBILLA PICO DE LORO */}
+        {/* LÁMINA BOMBILLA */}
         {artwork === "bombilla" && (
           <g>
-            {/* Trazo diagonal elegante */}
             <path
               d="M 102 204 L 204 72 Q 214 59 236 56 L 238 66 Q 221 69 213 79 L 112 210 Z"
               fill="#DCD8CF"
               stroke="#11100F"
               strokeWidth="1.3"
             />
-            {/* Brillo metálico */}
             <line
               x1="120"
               y1="190"
@@ -292,7 +372,6 @@ export default function ProductArtwork({
               strokeOpacity="0.65"
               strokeWidth="1.2"
             />
-            {/* Aro disipador */}
             <ellipse
               cx="182"
               cy="108"
@@ -303,7 +382,6 @@ export default function ProductArtwork({
               stroke="#F3ECDF"
               strokeWidth="1"
             />
-            {/* Filtro tipo pala con microperforaciones */}
             <ellipse
               cx="102"
               cy="208"
@@ -323,7 +401,6 @@ export default function ProductArtwork({
               <circle cx="101" cy="216" r="1.4" />
             </g>
 
-            {/* Anotaciones */}
             <g stroke="#B97A3E" strokeWidth="0.9">
               <line x1="218" y1="62" x2="268" y2="62" />
               <circle cx="218" cy="62" r="2" fill="#B97A3E" />
@@ -354,10 +431,9 @@ export default function ProductArtwork({
           </g>
         )}
 
-        {/* LÁMINA TERMO MEDIA MANIJA */}
+        {/* LÁMINA TERMO */}
         {artwork === "termo" && (
           <g>
-            {/* Media manija lateral */}
             <path
               d="M 192 98 L 210 98 Q 218 98 218 108 L 218 176 Q 218 186 210 186 L 192 186"
               fill="none"
@@ -366,7 +442,6 @@ export default function ProductArtwork({
               strokeWidth="4"
               strokeLinecap="round"
             />
-            {/* Cuerpo del termo */}
             <path
               d="M 134 86 L 186 86 L 192 104 L 192 210 Q 192 218 182 218 L 138 218 Q 128 218 128 210 L 128 104 Z"
               fill="#191919"
@@ -374,7 +449,6 @@ export default function ProductArtwork({
               strokeOpacity="0.88"
               strokeWidth="1.6"
             />
-            {/* Banda metálica de acero */}
             <line
               x1="128"
               y1="106"
@@ -383,7 +457,6 @@ export default function ProductArtwork({
               stroke="#C8C4BA"
               strokeWidth="1.5"
             />
-            {/* Tapón cebador */}
             <rect
               x="140"
               y="62"
@@ -400,7 +473,6 @@ export default function ProductArtwork({
               stroke={palette.accent}
               strokeWidth="1.5"
             />
-            {/* Emblema BM sutil en el cuerpo */}
             <circle
               cx="160"
               cy="154"
@@ -422,7 +494,6 @@ export default function ProductArtwork({
               BM
             </text>
 
-            {/* Anotación */}
             <g stroke={palette.accent} strokeWidth="0.9">
               <line x1="138" y1="70" x2="62" y2="70" />
               <circle cx="138" cy="70" r="2" fill={palette.accent} />
@@ -440,10 +511,98 @@ export default function ProductArtwork({
           </g>
         )}
 
-        {/* LÁMINA YERBA SELECCIONADA */}
+        {/* LÁMINA MATERA CUERO VAQUETA */}
+        {artwork === "matera" && (
+          <g>
+            {/* Correa superior en arco */}
+            <path
+              d="M 118 108 C 118 54, 202 54, 202 108"
+              fill="none"
+              stroke={palette.accent}
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 118 108 C 118 54, 202 54, 202 108"
+              fill="none"
+              stroke={palette.line}
+              strokeOpacity="0.45"
+              strokeWidth="1"
+              strokeDasharray="3 4"
+            />
+
+            {/* Cuerpo rígido de la matera */}
+            <path
+              d="M 96 106 L 224 106 L 216 212 Q 215 218 206 218 L 114 218 Q 105 218 104 212 Z"
+              fill="#6E1F2B"
+              stroke={palette.line}
+              strokeOpacity="0.88"
+              strokeWidth="1.6"
+            />
+            {/* Boca interior mostrando divisores */}
+            <ellipse
+              cx="160"
+              cy="106"
+              rx="64"
+              ry="12"
+              fill="#2B0C12"
+              stroke={palette.line}
+              strokeWidth="1.4"
+            />
+            <line
+              x1="160"
+              y1="94"
+              x2="160"
+              y2="118"
+              stroke={palette.accent}
+              strokeWidth="1.3"
+            />
+            <line
+              x1="100"
+              y1="106"
+              x2="220"
+              y2="106"
+              stroke={palette.accent}
+              strokeOpacity="0.7"
+              strokeWidth="1.1"
+            />
+
+            {/* Costura central frontal y remaches */}
+            <line
+              x1="160"
+              y1="118"
+              x2="160"
+              y2="216"
+              stroke={palette.accent}
+              strokeOpacity="0.65"
+              strokeWidth="1.2"
+              strokeDasharray="3 4"
+            />
+            <circle cx="116" cy="120" r="2.6" fill={palette.accent} />
+            <circle cx="204" cy="120" r="2.6" fill={palette.accent} />
+
+            {/* Etiqueta 4 divisiones */}
+            <g stroke={palette.accent} strokeWidth="0.9">
+              <line x1="224" y1="158" x2="268" y2="158" />
+              <circle cx="224" cy="158" r="2" fill={palette.accent} />
+            </g>
+            <text
+              x="270"
+              y="152"
+              fill={palette.accent}
+              fontSize="7.8"
+              letterSpacing="1.3"
+              fontWeight="600"
+              textAnchor="end"
+            >
+              4 DIVISORES
+            </text>
+          </g>
+        )}
+
+        {/* LÁMINA YERBA BALDO */}
         {artwork === "yerba" && (
           <g>
-            {/* Hojas botánicas detrás */}
             <g
               stroke="#97B584"
               strokeOpacity="0.65"
@@ -456,7 +615,6 @@ export default function ProductArtwork({
               <path d="M 216 128 C 242 118, 244 96, 220 94 C 214 105, 212 116, 216 128 Z" />
             </g>
 
-            {/* Paquete kraft artesanal */}
             <path
               d="M 116 74 L 204 74 L 210 212 Q 210 218 202 218 L 118 218 Q 110 218 110 212 Z"
               fill="#222C1D"
@@ -464,7 +622,6 @@ export default function ProductArtwork({
               strokeOpacity="0.88"
               strokeWidth="1.6"
             />
-            {/* Pliegue superior del paquete */}
             <path
               d="M 116 74 L 122 58 L 198 58 L 204 74 Z"
               fill="#2F3D27"
@@ -481,7 +638,6 @@ export default function ProductArtwork({
               strokeWidth="1"
               strokeDasharray="3 3"
             />
-            {/* Etiqueta en arco en el paquete */}
             <path
               d="M 130 190 L 130 132 A 30 30 0 0 1 190 132 L 190 190 Z"
               fill="#171E14"
@@ -498,36 +654,35 @@ export default function ProductArtwork({
               textAnchor="middle"
               letterSpacing="1.5"
             >
-              YERBA
+              BALDO
             </text>
             <text
               x="160"
               y="162"
               fill={palette.accent}
-              fontSize="8.5"
+              fontSize="8"
               letterSpacing="1.2"
               textAnchor="middle"
             >
-              24 MESES
+              URUGUAYA
             </text>
             <text
               x="160"
               y="178"
               fill={palette.line}
-              fillOpacity="0.7"
-              fontSize="7.5"
+              fillOpacity="0.75"
+              fontSize="8"
               letterSpacing="1.4"
               textAnchor="middle"
             >
-              500 G
+              1 KG
             </text>
           </g>
         )}
 
-        {/* LÁMINA COMBO RITUAL COMPLETO */}
+        {/* LÁMINA COMBO GAUCHO */}
         {artwork === "combo" && (
           <g>
-            {/* Termo atrás izquierda */}
             <path
               d="M 96 78 L 132 78 L 136 92 L 136 206 L 92 206 L 92 92 Z"
               fill="#1E140B"
@@ -553,7 +708,6 @@ export default function ProductArtwork({
               strokeWidth="2.6"
             />
 
-            {/* Paquete de yerba atrás derecha */}
             <rect
               x="184"
               y="108"
@@ -573,10 +727,9 @@ export default function ProductArtwork({
               letterSpacing="1"
               textAnchor="middle"
             >
-              500G
+              1 KG
             </text>
 
-            {/* Mate imperial protagonista al frente */}
             <path
               d="M 164 134 L 194 94 Q 200 88 210 87"
               fill="none"
@@ -606,7 +759,6 @@ export default function ProductArtwork({
               strokeWidth="1.4"
             />
 
-            {/* Anotación */}
             <text
               x="160"
               y="46"
@@ -616,7 +768,7 @@ export default function ProductArtwork({
               fontWeight="600"
               textAnchor="middle"
             >
-              SET COMPLETO · 4 PIEZAS
+              SET COMPLETO BUEN MATE
             </text>
           </g>
         )}
